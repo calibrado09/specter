@@ -1,0 +1,64 @@
+<div align="center">
+  
+![image](https://github.com/user-attachments/assets/d88e0da7-0f48-46d0-86c2-5e721fa350c9)
+
+A **runtime** developer tool for the **Roblox Game Engine** to monitor and
+
+intercept incoming and outgoing network traffic with beautiful opinionated UI.
+
+```lua
+-- https://discord.gg/FJcJMuze7S
+loadstring(game:HttpGet("https://github.com/notpoiu/cobalt/releases/latest/download/Cobalt.luau"))()
+```
+
+</div>
+
+## Features
+
+- Beautiful opinionated ui
+- Incoming & Outgoing Event **monitoring**
+  - Actors support\*
+  - \_\_index hooking
+  - UnreliableRemoteEvent Support
+- Incoming & Outgoing Event **interception**
+  - Block events
+  - Replay events
+- Pagination Implementation (prevents lag)
+- Copy Calling and Intercept code
+- File Logs
+
+> \*Actors are supported even on executors that lack the `run_on_actor` function. As long as the `setfflag` and `getfflag` functions are available in the executor's environement
+
+## Changes in this fork
+
+Specter is a modified version of Cobalt (Apache 2.0). Changes from the original:
+
+- **Themes**: every colour now comes from `Src/Utils/UI/Theme.luau`. Pick one under
+  *Settings → Appearance → Theme*: **Azure** (default, blue), **Amethyst** (violet),
+  **Rose** (pink) or **Classic** (the original look). Re-execute Specter to apply a new theme.
+- **Animations**: smoother Quint easing, a springy pop when opening or minimising the window
+  and modals, a bouncy toggle knob and fading tab highlights.
+- **UI Animations** toggle under *Settings → Appearance* to turn motion off.
+
+To add your own theme, copy one of the presets in `Theme.luau`, rename it and add an icon
+for it in `Theme.PresetIcons`.
+
+## Video Demo
+
+[![Cobalt Remote Spy Demo](http://img.youtube.com/vi/Ellj_P6-yVI/0.jpg)](http://www.youtube.com/watch?v=Ellj_P6-yVI)
+
+# Development
+
+## Prerequisites
+
+To enhance your work environment, I recommend installing all the recommended [extensions](.vscode/extensions.json).
+
+## Bundling everything
+
+To bundle all the scripts, you have to follow these steps:
+
+1. Install [rokit](https://github.com/rojo-rbx/rokit) if you haven't already
+2. Open Powershell or the command-line shell of your liking and [cd to this repository](https://www.quora.com/What-does-it-mean-to-CD-into-a-directory-and-how-can-I-do-that-Can-someone-explain-it-in-a-laymans-term)
+3. Run `rokit install` and wait for it to install all the dependencies
+4. In VSCode, press CTRL + SHIFT + B to build or run this command `lune run Build bundle header=Build/Header.luau`
+5. The bundled file will be located in `Build/Script.luau` and can be used in your executor via loadstring if you use live server plugin (`loadstring(game:HttpGet("http://localhost:5500/Distribution/Script.luau"))()`)
