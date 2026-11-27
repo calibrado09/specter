@@ -11,8 +11,8 @@ loadstring(game:HttpGet("https://github.com/calibrado09/specter/releases/latest/
 ## Themes
 
 Four themes in Settings > Appearance: Azure (default), Amethyst, Rose, and
-Classic (the original Cobalt black). Re-run Specter after switching. There's also
-a toggle to turn animations off.
+Classic (the original Cobalt black). Switching applies live, no need to re-run.
+There's also a toggle to turn animations off.
 
 ## Credits
 
