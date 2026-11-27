@@ -1,71 +1,32 @@
-<div align="center">
+# Specter
 
-# ⚡ Specter
-
-A **remote spy** for Roblox — monitor and intercept the RemoteEvents a game
-sends and receives, in a clean themeable UI.
-
-### Load it
+A remote spy for Roblox. Shows the RemoteEvents a game fires and receives, and
+lets you block or replay them. Fork of [Cobalt](https://github.com/notpoiu/cobalt)
+with a few themes and smoother animations.
 
 ```lua
 loadstring(game:HttpGet("https://github.com/calibrado09/specter/releases/latest/download/Specter.luau"))()
 ```
 
-</div>
+## Themes
 
----
+Four themes in Settings > Appearance: Azure (default), Amethyst, Rose, and
+Classic (the original Cobalt black). Re-run Specter after switching. There's also
+a toggle to turn animations off.
 
-## Themes 🎨
+## Credits
 
-Specter ships with four themes. Switch under **Settings → Appearance → Theme**
-(re-execute Specter to apply a new one):
+Fork of Cobalt by deivid and upio, Apache-2.0 ([LICENSE.md](LICENSE.md)). Original
+credits kept in the app. Executors can get you banned, so use an alt.
 
-| Theme | Look |
-| --- | --- |
-| **Azure** *(default)* | Deep blue |
-| **Amethyst** | Purple |
-| **Rose** | Pink |
-| **Classic** | The original near-black Cobalt look |
+## Building
 
-Turn motion off any time with the **UI Animations** toggle in the same menu.
+Needs [rokit](https://github.com/rojo-rbx/rokit). Then:
 
-## Features
+```
+rokit install
+lune run Build bundle header=Build/Header.luau
+```
 
-- Incoming & outgoing event **monitoring** (Actors, `__index` hooking, UnreliableRemoteEvent)
-- Event **interception**: block or replay events
-- Copy the calling / intercept code for any event
-- Pagination so big sessions don't lag
-- File logs of captured traffic
-
-## Credits & licence
-
-Specter is a fork of **[Cobalt](https://github.com/notpoiu/cobalt)** by **deivid**
-and **upio**, licensed under **Apache-2.0** (see [`LICENSE.md`](LICENSE.md)). All
-original-author credits are kept in the app. This fork adds the theme system and
-smoother animations.
-
-> Using an executor can get your Roblox account banned. Use it at your own risk,
-> preferably on an alt.
-
----
-
-## Building it yourself
-
-The published `Specter.luau` is bundled from the `Src/` folder. To rebuild:
-
-1. Install [rokit](https://github.com/rojo-rbx/rokit).
-2. `cd` into this repository and run `rokit install` to fetch the pinned tools
-   (lune, darklua, rojo).
-3. Build with `lune run Build bundle header=Build/Header.luau`, or press
-   `CTRL + SHIFT + B` in VSCode.
-4. The result lands in `Distribution/Script.luau`.
-
-To test a local build without publishing, serve the `Distribution` folder
-(`python -m http.server 5500`) and load
-`loadstring(game:HttpGet("http://localhost:5500/Script.luau"))()`.
-
-### Adding your own theme
-
-Copy one of the presets in [`Src/Utils/UI/Theme.luau`](Src/Utils/UI/Theme.luau),
-rename it, tweak the colours, and add an icon for it in `Theme.PresetIcons`.
-Rebuild and it shows up in the Appearance dropdown.
+Output is `Distribution/Script.luau`. Themes live in `Src/Utils/UI/Theme.luau` —
+copy a preset, change the colours, add it to `Theme.PresetIcons`, rebuild.
